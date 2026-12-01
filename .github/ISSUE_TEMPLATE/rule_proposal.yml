@@ -1,0 +1,43 @@
+name: Rule proposal
+description: Propose a new built-in rule, or a change to one
+labels: [rule]
+body:
+  - type: input
+    id: rule
+    attributes:
+      label: Rule
+      description: The id of an existing rule, or the pack and name of a new one.
+      placeholder: security/session-fixation
+    validations:
+      required: true
+  - type: textarea
+    id: look-for
+    attributes:
+      label: What a reviewer looks for
+      description: What can be checked by reading a diff.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: One piece of code that breaks the rule and what goes wrong, then the same code fixed.
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - critical
+        - warning
+        - info
+    validations:
+      required: true
+  - type: textarea
+    id: everywhere
+    attributes:
+      label: Why it belongs in the built-in rules
+      description: A built-in rule must hold in any repository of its language. A team convention belongs in that team's `.code-review/rules/`.
+    validations:
+      required: true
