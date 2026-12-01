@@ -304,6 +304,31 @@ test('a deep review adds the security and tests lenses and two skeptics per find
   );
 });
 
+test('findings are reported before the context that led to them, and each documentation page is listed once', async () => {
+  const page = 'https://example.com/docs/queries';
+  const { result } = await runWorkflow(WORKFLOW_FILE, {
+    args: {},
+    respond: responder({
+      research: {
+        subjects: [],
+        practices: [
+          { statement: 'Bind values.', url: page, quote: 'should', verified: true },
+          { statement: 'Bound the limit.', url: page, quote: 'by default', verified: false },
+        ],
+        uncovered: [],
+      },
+      review: { findings: [finding()], notVerified: [], wellDone: [] },
+    }),
+  });
+
+  const positionOf = (heading) => result.report.indexOf(heading);
+  assert.ok(positionOf('## Warning (1)') > positionOf('## Verdict'));
+  assert.ok(positionOf('## Warning (1)') < positionOf('## Not verified'));
+  assert.ok(positionOf('## Not verified') < positionOf('## Intent'));
+  assert.ok(result.report.includes(`- ${page} (P1; P2, not verified)`));
+  assert.equal(result.report.split(page).length - 1, 1);
+});
+
 test('a failing gate asks for changes even when no finding remains', async () => {
   const { result } = await runWorkflow(WORKFLOW_FILE, {
     args: {},

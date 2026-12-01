@@ -204,6 +204,7 @@ Your step: Map. Without judging the code, trace the impact graph of every symbol
 - graph: short lines of the form "symbol ← consumer (path:line)";
 - forgottenCallers: consumers of a changed symbol that the diff should have updated and did not;
 - twins: helpers, routes, types or shapes the diff adds while an equivalent already exists, with its location;
+A list with nothing to report is empty: never add an entry to say that nothing was found.
 - gaps: ${input.spec ? `where the code does less, or more, than the specification at ${input.spec} asks` : 'an empty list, since no specification was given'}.`,
       { schema: MAP_SCHEMA, label: 'map', phase: 'Context', ...reviewModel },
     );
@@ -215,7 +216,7 @@ if (scope.depth !== 'quick' && scope.research) {
 
 Your step: Research. From the diff and the manifests listed in the scope file, name at most three technical subjects this change relies on and the exact versions the repository uses. For each, read the official documentation of that version (web search and fetch, or a documentation tool of this session) and keep the practices that apply to THIS diff. Return:
 - subjects: each subject with its version;
-- practices: one sentence each, with the URL you read, a short quote and the qualifiers of the source, and verified=true only when you fetched that page during this run;
+- practices: at most eight, the ones this diff can break first, one sentence each, with the URL you read, a short quote and the qualifiers of the source, and verified=true only when you fetched that page during this run;
 - uncovered: the subjects you could not document, and why.
 A practice you recall but did not read is returned with verified=false. Do not review the code.`,
       { schema: RESEARCH_SCHEMA, label: 'research', phase: 'Context', ...reviewModel },
@@ -413,6 +414,13 @@ const detailed = (finding) => [
 const section = (title, lines) => (lines.length > 0 ? [`## ${title}`, '', ...lines, ''] : []);
 const bullets = (items) => items.map((item) => `- ${item}`);
 
+const practiceIdsByUrl = new Map();
+for (const practice of practices) {
+  const label = practice.verified ? practice.id : `${practice.id}, not verified`;
+  practiceIdsByUrl.set(practice.url, [...(practiceIdsByUrl.get(practice.url) ?? []), label]);
+}
+const sourceLines = [...practiceIdsByUrl.entries()].map(([url, ids]) => `${url} (${ids.join('; ')})`);
+
 const report = [
   `# Code review — ${scope.branch} at ${scope.head.slice(0, 7)} against ${scope.base}`,
   '',
@@ -422,10 +430,6 @@ const report = [
     failedGates.length > 0 ? `, ${failedGates.length} gate(s) failing` : ''
   }${complete ? '' : ' — INCOMPLETE: at least one area was not reviewed'}`,
   '',
-  ...section('Intent', context.map ? [context.map.intent] : []),
-  ...section('Impact graph', context.map ? bullets([...context.map.graph]) : []),
-  ...section('Forgotten callers and twins', bullets([...(context.map?.forgottenCallers ?? []), ...(context.map?.twins ?? [])])),
-  ...section('Gaps with the specification', bullets(context.map?.gaps ?? [])),
   ...section(`Critical (${counts.Critical})`, findingsOf('Critical').flatMap(detailed)),
   ...section(`Warning (${counts.Warning})`, findingsOf('Warning').flatMap(detailed)),
   ...section(
@@ -436,22 +440,11 @@ const report = [
     'Gates',
     bullets(gates.map((gate) => `\`${gate.command}\` → exit ${gate.exitCode}${gate.exitCode === 0 ? '' : `\n\n  ${gate.tail.split('\n').join('\n  ')}`}`)),
   ),
-  ...section(
-    'Weighting',
-    bullets([
-      `${conventions.length} repository convention(s) applied, ${scope.ruleCount ?? 0} rule(s) in force, ${practices.length} documented practice(s).`,
-      ...muted.map((entry) => `Muted \`${entry.ruleId}\`: ${entry.reason} (${entry.source})`),
-    ]),
-  ),
-  ...section(
-    'Sources consulted',
-    bullets(practices.map((practice) => `${practice.id}${practice.verified ? '' : ' (not verified)'} — ${practice.statement} ${practice.url}`)),
-  ),
+  ...section('Gaps with the specification', bullets(context.map?.gaps ?? [])),
   ...section(
     `Refuted and dropped (${dropped.length})`,
     bullets(dropped.map((finding) => `\`${finding.where}\` — ${finding.title}: ${finding.objections.join(' / ')}`)),
   ),
-  ...section('Well done', bullets(reports.flatMap((entry) => entry?.wellDone ?? []))),
   ...section(
     'Not verified',
     bullets([
@@ -464,6 +457,18 @@ const report = [
       ...(scope.problems ?? []).map((problem) => `Settings problem: ${problem}`),
     ]),
   ),
+  ...section('Intent', context.map ? [context.map.intent] : []),
+  ...section('Impact graph', context.map ? bullets([...context.map.graph]) : []),
+  ...section('Forgotten callers and twins', bullets([...(context.map?.forgottenCallers ?? []), ...(context.map?.twins ?? [])])),
+  ...section(
+    'Weighting',
+    bullets([
+      `${conventions.length} repository convention(s) applied, ${scope.ruleCount ?? 0} rule(s) in force, ${practices.length} documented practice(s).`,
+      ...muted.map((entry) => `Muted \`${entry.ruleId}\`: ${entry.reason} (${entry.source})`),
+    ]),
+  ),
+  ...section('Sources consulted', bullets(sourceLines)),
+  ...section('Well done', bullets(reports.flatMap((entry) => entry?.wellDone ?? []))),
   `Reviewed-Head: ${scope.head}`,
 ].join('\n');
 
