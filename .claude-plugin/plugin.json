@@ -1,0 +1,14 @@
+{
+  "name": "code-reviewer",
+  "displayName": "Code Reviewer",
+  "version": "0.1.0",
+  "description": "Reviews every finished feature with a multi-agent workflow: repository conventions first, modular rules, findings challenged before they are reported, and a gate on publishing.",
+  "author": {
+    "name": "Nolan Fribault",
+    "url": "https://github.com/nolanfrb"
+  },
+  "homepage": "https://github.com/nolanfrb/Code-Reviewer",
+  "repository": "https://github.com/nolanfrb/Code-Reviewer",
+  "license": "MIT",
+  "keywords": ["code-review", "workflow", "quality", "hooks"]
+}
