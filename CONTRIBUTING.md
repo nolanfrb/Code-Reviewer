@@ -5,18 +5,23 @@ how it gets merged.
 
 ## Set up
 
-You need Node.js 22 or later, git, and Claude Code if you want to run the plugin.
+You need Node.js 22 or later, [Bun](https://bun.sh), git, and Claude Code if you want to run the
+plugin. Bun installs the tooling and runs the scripts. The plugin itself runs on Node.js, so the
+tests do too.
 
 ```bash
-npm ci
+bun install
 ```
 
 ```bash
-npm run check
+bun run check
 ```
 
-`npm run check` runs Biome (lint and format) and the tests. Both must pass before a pull request
-is opened. `npm run format` fixes what Biome can fix.
+`bun run check` runs Biome (lint and format) and the tests. Both must pass before a pull request
+is opened. `bun run format` fixes what Biome can fix.
+
+`bun run test` runs the suites on Node.js. `bun test`, without `run`, starts Bun's own test runner
+instead: the suites pass there too, but the CI only counts Node.js.
 
 To try the plugin from your checkout without installing it:
 
@@ -53,7 +58,7 @@ belongs in that team's `.code-review/rules/`, not here.
 3. Write the three sections: `## Look for` (what a reviewer can check in a diff), `## Why` (what
    breaks), `## Example` (one bad, one good).
 4. Choose the severity from the table in `review/method.md`. When unsure, take the lower one.
-5. Run `npm test`: a suite checks every rule file.
+5. Run `bun run test`: a suite checks every rule file.
 
 ## Changing code
 
