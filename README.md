@@ -7,7 +7,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3fb950?style=for-the-badge" alt="License: MIT"></a>
   <a href="#quick-start"><img src="https://img.shields.io/badge/Claude%20Code-plugin-a371f7?style=for-the-badge" alt="Claude Code plugin"></a>
   <a href="rules/"><img src="https://img.shields.io/badge/built--in%20rules-43-58a6ff?style=for-the-badge" alt="43 built-in rules"></a>
-  <a href="package.json"><img src="https://img.shields.io/badge/runtime%20dependencies-0-39c5cf?style=for-the-badge" alt="No runtime dependency"></a>
+  <a href="package.json"><img src="https://img.shields.io/badge/dependencies-0-39c5cf?style=for-the-badge" alt="No runtime dependency"></a>
 </p>
 
 <p align="center">
