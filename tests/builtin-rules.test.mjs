@@ -10,6 +10,10 @@ import { loadRules } from '../src/rules.mjs';
 
 const PLUGIN_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const REQUIRED_SECTIONS = ['## Look for', '## Why', '## Example'];
+const LANGUAGE_PACKS_FOLDER = 'languages';
+const README_RULE_BADGE = /built--in%20rules-(\d+)-/;
+const README_RULE_SENTENCE = /^(\d+) rules are built in/m;
+const README_PACK_ROW = /^\| \[`([^`]+)`\]\(rules\/[^)]+\) \| (\d+) \|/gm;
 const SAMPLE_FILE_BY_LANGUAGE = {
   typescript: 'a.ts',
   javascript: 'a.js',
@@ -23,6 +27,17 @@ const { rules, problems } = loadRules(join(PLUGIN_ROOT, 'rules'), 'builtin');
 
 function readJson(path) {
   return JSON.parse(readFileSync(join(PLUGIN_ROOT, path), 'utf8'));
+}
+
+function packOf(ruleId) {
+  const segments = ruleId.split('/');
+  return segments.slice(0, segments[0] === LANGUAGE_PACKS_FOLDER ? 2 : 1).join('/');
+}
+
+function ruleCountByPack() {
+  const counts = {};
+  for (const rule of rules) counts[packOf(rule.id)] = (counts[packOf(rule.id)] ?? 0) + 1;
+  return counts;
 }
 
 test('every built-in rule file is a valid rule', () => {
@@ -49,6 +64,17 @@ test('a rule filed under a language folder is limited to languages', () => {
   for (const rule of rules.filter((entry) => entry.id.startsWith('languages/'))) {
     assert.ok(rule.languages.length > 0, `${rule.id} applies to every language`);
   }
+});
+
+test('the readme states the real number of built-in rules, in total and per pack', () => {
+  const readme = readFileSync(join(PLUGIN_ROOT, 'README.md'), 'utf8');
+  const statedByPack = Object.fromEntries(
+    [...readme.matchAll(README_PACK_ROW)].map(([, pack, count]) => [pack, Number(count)]),
+  );
+
+  assert.equal(Number(readme.match(README_RULE_BADGE)?.[1]), rules.length);
+  assert.equal(Number(readme.match(README_RULE_SENTENCE)?.[1]), rules.length);
+  assert.deepEqual(statedByPack, ruleCountByPack());
 });
 
 test('the plugin, the marketplace and the package agree on the name and the version', () => {
