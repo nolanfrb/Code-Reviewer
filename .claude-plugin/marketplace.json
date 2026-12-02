@@ -1,0 +1,14 @@
+{
+  "name": "nolanfrb",
+  "description": "Claude Code plugins by nolanfrb",
+  "owner": {
+    "name": "Nolan Fribault"
+  },
+  "plugins": [
+    {
+      "name": "code-reviewer",
+      "source": "./",
+      "description": "Reviews every finished feature with a multi-agent workflow, modular rules and a gate on publishing."
+    }
+  ]
+}

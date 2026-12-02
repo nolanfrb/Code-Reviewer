@@ -1,0 +1,19 @@
+{
+  "name": "code-reviewer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Claude Code plugin that reviews every finished feature with a multi-agent workflow and modular rules",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "lint": "biome ci .",
+    "format": "biome check --write .",
+    "check": "npm run lint && npm test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9"
+  }
+}

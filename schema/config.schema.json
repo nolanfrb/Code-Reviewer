@@ -1,0 +1,93 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/nolanfrb/Code-Reviewer/main/schema/config.schema.json",
+  "title": "Code Reviewer settings",
+  "description": "Settings of the code-reviewer plugin, read from ~/.claude/code-review/config.json then from .code-review/config.json of the repository.",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "false turns the hooks of the plugin off for this repository."
+    },
+    "base": {
+      "type": ["string", "null"],
+      "default": null,
+      "description": "Ref a branch is compared with. Defaults to the default branch of the remote."
+    },
+    "depth": {
+      "enum": ["auto", "quick", "standard", "deep"],
+      "default": "auto",
+      "description": "How much of the workflow runs. auto picks quick or standard from the size of the diff."
+    },
+    "auto": {
+      "enum": ["run", "ask", "off"],
+      "default": "run",
+      "description": "End-of-turn reminder for committed, unreviewed work: launch the review, ask first, or stay silent."
+    },
+    "gate": {
+      "enum": ["block", "ask", "off"],
+      "default": "block",
+      "description": "What happens when a feature branch without a review is pushed or proposed."
+    },
+    "research": {
+      "type": "boolean",
+      "default": true,
+      "description": "Read the official documentation of what the change relies on."
+    },
+    "model": {
+      "type": ["string", "null"],
+      "default": null,
+      "description": "Model of the reviewing agents. Defaults to the model of the session."
+    },
+    "reportLanguage": {
+      "type": "string",
+      "default": "en",
+      "description": "Language code of the text of the report."
+    },
+    "gates": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": [],
+      "description": "Commands the review runs from the repository root and reports with their exit code."
+    },
+    "ignore": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": [],
+      "description": "Globs of files left out of the review, on top of lockfiles and build output."
+    },
+    "conventions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": [],
+      "description": "Extra files that state conventions of the repository."
+    },
+    "rules": {
+      "type": "object",
+      "properties": {
+        "disable": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Ids or globs of rules to turn off."
+        },
+        "severity": {
+          "type": "object",
+          "additionalProperties": { "enum": ["critical", "warning", "info"] },
+          "default": {},
+          "description": "Severity to give a rule, by id."
+        },
+        "extra": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Extra folders of repository rules, relative to the repository root."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

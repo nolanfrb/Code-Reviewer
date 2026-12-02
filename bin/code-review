@@ -1,0 +1,4 @@
+#!/usr/bin/env node
+import('../src/cli.mjs').then(({ main }) => {
+  process.exitCode = main(process.argv.slice(2), Date.now());
+});

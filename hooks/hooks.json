@@ -1,0 +1,52 @@
+{
+  "description": "Ask for a review when a feature ends, and refuse to publish a feature branch whose HEAD has no review",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git *)",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/bin/code-review", "hook", "gate"],
+            "timeout": 15
+          },
+          {
+            "type": "command",
+            "if": "Bash(gh *)",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/bin/code-review", "hook", "gate"],
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git *)",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/bin/code-review", "hook", "track"],
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/bin/code-review", "hook", "remind"],
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
