@@ -238,14 +238,15 @@ them by hand.
 ## Development
 
 ```bash
-npm ci
+bun install
 ```
 
 ```bash
-npm run check
+bun run check
 ```
 
-`npm run check` runs Biome and the tests. The tests need git and no network: they build temporary
+`bun run check` runs Biome and the tests. Bun installs the tooling and runs the scripts; the tests
+run on Node.js, like the plugin. They need git and no network: they build temporary
 repositories, and they run the workflow against stand-in agents. See
 [`CONTRIBUTING.md`](CONTRIBUTING.md) for how to propose a rule or a change.
 
