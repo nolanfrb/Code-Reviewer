@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 602" role="img" aria-labelledby="title desc">
+  <title id="title">A review of the branch feat/user-search</title>
+  <desc id="desc">Terminal view of a review: five phases complete, verdict NO-GO with 1 Critical, 6 Warning and 2 Info; the Critical is an SQL injection at src/server.js line 14, and three of the warnings cite the repository's CONTRIBUTING.md or a rule.</desc>
+  <style>
+    .line { animation: reveal 0.45s ease-out both; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .line { animation: none; } }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#161b22"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a371f7"/>
+      <stop offset="1" stop-color="#39c5cf"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.08" cy="0" r="0.7">
+      <stop offset="0" stop-color="#f85149" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#f85149" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="1" cy="1" r="0.7">
+      <stop offset="0" stop-color="#a371f7" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#a371f7" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="card">
+      <rect width="1000" height="602" rx="18"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#card)">
+    <rect width="1000" height="602" fill="url(#bg)"/>
+    <rect width="1000" height="602" fill="url(#glowA)"/>
+    <rect width="1000" height="602" fill="url(#glowB)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="999" height="601" rx="18" fill="none" stroke="#30363d"/>
+  <path d="M0.5 44 V18 A17.5 17.5 0 0 1 18 0.5 H982 A17.5 17.5 0 0 1 999.5 18 V44 Z" fill="#21262d" fill-opacity="0.85"/>
+  <line x1="0.5" y1="44" x2="999.5" y2="44" stroke="#30363d"/>
+  <circle cx="26" cy="22" r="6" fill="#ff5f57"/>
+  <circle cx="46" cy="22" r="6" fill="#febc2e"/>
+  <circle cx="66" cy="22" r="6" fill="#28c840"/>
+  <text x="500.0" y="27" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#8b949e" text-anchor="middle">claude — a review of feat/user-search</text>
+  <g class="line" style="animation-delay:0.00s"><text x="34" y="86" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" xml:space="preserve"><tspan fill="#a371f7" font-weight="700">&gt; </tspan><tspan fill="#e6edf3" font-weight="700">/code-reviewer:review</tspan></text></g>
+  <g class="line" style="animation-delay:0.22s"><path d="M35 116.80000000000001 l4 4 l7 -9" fill="none" stroke="#3fb950" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="58" y="122.80000000000001" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" xml:space="preserve"><tspan fill="#e6edf3" font-weight="700">Scope  </tspan><tspan fill="#8b949e">   1 area · 1 file · 8 changed lines · 29 rules in force</tspan></text></g>
+  <g class="line" style="animation-delay:0.44s"><path d="M35 139.8 l4 4 l7 -9" fill="none" stroke="#3fb950" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="58" y="145.8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" xml:space="preserve"><tspan fill="#e6edf3" font-weight="700">Context</tspan><tspan fill="#8b949e">   5 conventions · impact graph · 13 documented practices · 1 gate</tspan></text></g>
+  <g class="line" style="animation-delay:0.66s"><path d="M35 162.8 l4 4 l7 -9" fill="none" stroke="#3fb950" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="58" y="168.8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" xml:space="preserve"><tspan fill="#e6edf3" font-weight="700">Review </tspan><tspan fill="#8b949e">   1 reviewer read every changed line</tspan></text></g>
+  <g class="line" style="animation-delay:0.88s"><path d="M35 185.8 l4 4 l7 -9" fill="none" stroke="#3fb950" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="58" y="191.8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" xml:space="preserve"><tspan fill="#e6edf3" font-weight="700">Verify </tspan><tspan fill="#8b949e">   7 findings, each sent to a skeptic · 7 survived</tspan></text></g>
+  <g class="line" style="animation-delay:1.10s"><path d="M35 208.8 l4 4 l7 -9" fill="none" stroke="#3fb950" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="58" y="214.8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" xml:space="preserve"><tspan fill="#e6edf3" font-weight="700">Record </tspan><tspan fill="#8b949e">   verdict stored for 5638ff3</tspan></text></g>
+  <g class="line" style="animation-delay:1.32s"><text x="34" y="253.9" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" xml:space="preserve"><tspan fill="#8b949e">Code review — </tspan><tspan fill="#e6edf3" font-weight="700">feat/user-search</tspan><tspan fill="#8b949e"> at 5638ff3 against main</tspan></text></g>
+  <g class="line" style="animation-delay:1.54s"><rect x="34" y="271.4" width="66" height="24" rx="6" fill="#f85149"/><text x="67.0" y="288.4" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700" fill="#0d1117" text-anchor="middle">NO-GO</text><text x="116" y="288.4" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" xml:space="preserve"><tspan fill="#f85149" font-weight="700">1 Critical</tspan><tspan fill="#8b949e">  ·  </tspan><tspan fill="#e3b341" font-weight="700">6 Warning</tspan><tspan fill="#8b949e">  ·  </tspan><tspan fill="#58a6ff" font-weight="700">2 Info</tspan></text></g>
+  <g class="line" style="animation-delay:1.76s"><text x="34" y="327.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" xml:space="preserve"><tspan fill="#f85149" font-weight="700">CRITICAL</tspan><tspan fill="#e6edf3">  SQL injection through `name` and `limit` in GET /users/search</tspan></text><text x="34" y="350.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" xml:space="preserve"><tspan fill="#8b949e">          src/server.js:14 · basis: defect</tspan></text></g>
+  <g class="line" style="animation-delay:1.98s"><text x="34" y="378.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" xml:space="preserve"><tspan fill="#e3b341" font-weight="700">WARNING </tspan><tspan fill="#e6edf3">  No test for the new route</tspan></text><text x="34" y="401.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" xml:space="preserve"><tspan fill="#8b949e">          src/server.js:12 · basis: repository convention — CONTRIBUTING.md:5</tspan></text></g>
+  <g class="line" style="animation-delay:2.20s"><text x="34" y="429.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" xml:space="preserve"><tspan fill="#e3b341" font-weight="700">WARNING </tspan><tspan fill="#e6edf3">  The route returns whole `users` rows (SELECT *)</tspan></text><text x="34" y="452.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" xml:space="preserve"><tspan fill="#8b949e">          src/server.js:14 · basis: repository convention — CONTRIBUTING.md:4</tspan></text></g>
+  <g class="line" style="animation-delay:2.42s"><text x="34" y="480.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" xml:space="preserve"><tspan fill="#e3b341" font-weight="700">WARNING </tspan><tspan fill="#e6edf3">  User search is opened without authentication</tspan></text><text x="34" y="503.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" xml:space="preserve"><tspan fill="#8b949e">          src/server.js:12 · basis: rule security/public-surface</tspan></text></g>
+  <g class="line" style="animation-delay:2.64s"><text x="34" y="531.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" xml:space="preserve"><tspan fill="#8b949e">          … 3 more Warning, 2 Info, then gates, what was not verified, and sources</tspan></text></g>
+  <g class="line" style="animation-delay:2.86s"><text x="34" y="568.3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" xml:space="preserve"><tspan fill="#39c5cf">14 agents · 4 min 37</tspan></text></g>
+</svg>

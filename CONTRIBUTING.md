@@ -46,6 +46,7 @@ claude plugin validate . --strict
 | `hooks/hooks.json` | End-of-turn reminder and publish gate |
 | `skills/` | What Claude reads to launch a review and to manage rules |
 | `tests/` | `node:test` suites; `tests/support/` builds temporary repositories and runs the workflow with stand-in agents |
+| `docs/` | The images of the readme and one full report from a real run. A test keeps the rule counts of the readme equal to the files in `rules/` |
 
 ## Proposing a rule
 

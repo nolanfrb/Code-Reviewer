@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 318" role="img" aria-labelledby="title desc">
+  <title id="title">How a review runs</title>
+  <desc id="desc">Five phases in a row: Scope, a script that reads the diff; Context, four agents in parallel for conventions, the impact graph, documented practices and gates; Review, one reviewer per area; Verify, a skeptic per finding; Record, the computed verdict stored per commit. The verdict is NO-GO when a Critical survives, GO-with-changes with a Warning or a failing gate, GO otherwise.</desc>
+  <style>
+    .flow { animation: flow 0.9s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -8; } }
+    @media (prefers-reduced-motion: reduce) { .flow { animation: none; } }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#161b22"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a371f7"/>
+      <stop offset="1" stop-color="#39c5cf"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.08" cy="0" r="0.7">
+      <stop offset="0" stop-color="#58a6ff" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#58a6ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="1" cy="1" r="0.7">
+      <stop offset="0" stop-color="#3fb950" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#3fb950" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="card">
+      <rect width="1000" height="318" rx="18"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#card)">
+    <rect width="1000" height="318" fill="url(#bg)"/>
+    <rect width="1000" height="318" fill="url(#glowA)"/>
+    <rect width="1000" height="318" fill="url(#glowB)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="999" height="317" rx="18" fill="none" stroke="#30363d"/>
+  <text x="24" y="34" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#e6edf3">One review, five phases</text>
+  <text x="976" y="34" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#8b949e" text-anchor="end">the four Context agents run in parallel</text>
+  <rect x="24" y="58" width="172" height="168" rx="12" fill="#0d1117" fill-opacity="0.78" stroke="#30363d"/>
+  <rect x="38" y="58" width="144" height="3" rx="1.5" fill="#a371f7"/>
+  <circle cx="51" cy="92" r="13" fill="#a371f7" fill-opacity="0.16" stroke="#a371f7"/>
+  <text x="51" y="97" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#a371f7" text-anchor="middle">1</text>
+  <text x="74" y="98" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#e6edf3">Scope</text>
+  <circle cx="43" cy="128" r="2.5" fill="#a371f7"/>
+  <text x="54" y="132" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#c9d1d9">a script, no agent</text>
+  <circle cx="43" cy="152" r="2.5" fill="#a371f7"/>
+  <text x="54" y="156" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#c9d1d9">areas of the diff</text>
+  <circle cx="43" cy="176" r="2.5" fill="#a371f7"/>
+  <text x="54" y="180" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#c9d1d9">rules in force</text>
+  <line class="flow" x1="199" y1="142.0" x2="210" y2="142.0" stroke="#58a6ff" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M209 137.0 L216 142.0 L209 147.0 Z" fill="#58a6ff"/>
+  <rect x="219" y="58" width="172" height="168" rx="12" fill="#0d1117" fill-opacity="0.78" stroke="#30363d"/>
+  <rect x="233" y="58" width="144" height="3" rx="1.5" fill="#58a6ff"/>
+  <circle cx="246" cy="92" r="13" fill="#58a6ff" fill-opacity="0.16" stroke="#58a6ff"/>
+  <text x="246" y="97" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#58a6ff" text-anchor="middle">2</text>
+  <text x="269" y="98" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#e6edf3">Context</text>
+  <circle cx="238" cy="128" r="2.5" fill="#58a6ff"/>
+  <text x="249" y="132" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#c9d1d9">repo conventions</text>
+  <circle cx="238" cy="152" r="2.5" fill="#58a6ff"/>
+  <text x="249" y="156" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#c9d1d9">impact graph, intent</text>
+  <circle cx="238" cy="176" r="2.5" fill="#58a6ff"/>
+  <text x="249" y="180" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#c9d1d9">official docs</text>
+  <circle cx="238" cy="200" r="2.5" fill="#58a6ff"/>
+  <text x="249" y="204" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#c9d1d9">gates</text>
+  <line class="flow" x1="394" y1="142.0" x2="405" y2="142.0" stroke="#39c5cf" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M404 137.0 L411 142.0 L404 147.0 Z" fill="#39c5cf"/>
+  <rect x="414" y="58" width="172" height="168" rx="12" fill="#0d1117" fill-opacity="0.78" stroke="#30363d"/>
+  <rect x="428" y="58" width="144" height="3" rx="1.5" fill="#39c5cf"/>
+  <circle cx="441" cy="92" r="13" fill="#39c5cf" fill-opacity="0.16" stroke="#39c5cf"/>
+  <text x="441" y="97" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#39c5cf" text-anchor="middle">3</text>
+  <text x="464" y="98" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#e6edf3">Review</text>
+  <circle cx="433" cy="128" r="2.5" fill="#39c5cf"/>
+  <text x="444" y="132" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#c9d1d9">a reviewer per area</text>
+  <circle cx="433" cy="152" r="2.5" fill="#39c5cf"/>
+  <text x="444" y="156" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#c9d1d9">every changed line</text>
+  <circle cx="433" cy="176" r="2.5" fill="#39c5cf"/>
+  <text x="444" y="180" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#c9d1d9">intent undisclosed</text>
+  <line class="flow" x1="589" y1="142.0" x2="600" y2="142.0" stroke="#e3b341" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M599 137.0 L606 142.0 L599 147.0 Z" fill="#e3b341"/>
+  <rect x="609" y="58" width="172" height="168" rx="12" fill="#0d1117" fill-opacity="0.78" stroke="#30363d"/>
+  <rect x="623" y="58" width="144" height="3" rx="1.5" fill="#e3b341"/>
+  <circle cx="636" cy="92" r="13" fill="#e3b341" fill-opacity="0.16" stroke="#e3b341"/>
+  <text x="636" y="97" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#e3b341" text-anchor="middle">4</text>
+  <text x="659" y="98" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#e6edf3">Verify</text>
+  <circle cx="628" cy="128" r="2.5" fill="#e3b341"/>
+  <text x="639" y="132" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#c9d1d9">skeptic per finding</text>
+  <circle cx="628" cy="152" r="2.5" fill="#e3b341"/>
+  <text x="639" y="156" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#c9d1d9">tries to refute it</text>
+  <circle cx="628" cy="176" r="2.5" fill="#e3b341"/>
+  <text x="639" y="180" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#c9d1d9">refuted = dropped</text>
+  <line class="flow" x1="784" y1="142.0" x2="795" y2="142.0" stroke="#3fb950" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M794 137.0 L801 142.0 L794 147.0 Z" fill="#3fb950"/>
+  <rect x="804" y="58" width="172" height="168" rx="12" fill="#0d1117" fill-opacity="0.78" stroke="#30363d"/>
+  <rect x="818" y="58" width="144" height="3" rx="1.5" fill="#3fb950"/>
+  <circle cx="831" cy="92" r="13" fill="#3fb950" fill-opacity="0.16" stroke="#3fb950"/>
+  <text x="831" y="97" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#3fb950" text-anchor="middle">5</text>
+  <text x="854" y="98" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#e6edf3">Record</text>
+  <circle cx="823" cy="128" r="2.5" fill="#3fb950"/>
+  <text x="834" y="132" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#c9d1d9">computed verdict</text>
+  <circle cx="823" cy="152" r="2.5" fill="#3fb950"/>
+  <text x="834" y="156" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#c9d1d9">stored per commit</text>
+  <circle cx="823" cy="176" r="2.5" fill="#3fb950"/>
+  <text x="834" y="180" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#c9d1d9">read by the gate</text>
+  <text x="24" y="270" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#8b949e">The verdict:</text>
+  <rect x="112" y="255" width="54" height="21" rx="6" fill="#f85149" fill-opacity="0.16" stroke="#f85149"/>
+  <text x="139.0" y="270" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#f85149" text-anchor="middle">NO-GO</text>
+  <text x="175" y="270" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#c9d1d9">a Critical survives</text>
+  <rect x="326" y="255" width="126" height="21" rx="6" fill="#e3b341" fill-opacity="0.16" stroke="#e3b341"/>
+  <text x="389.0" y="270" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#e3b341" text-anchor="middle">GO-with-changes</text>
+  <text x="461" y="270" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#c9d1d9">a Warning, or a failing gate</text>
+  <rect x="672" y="255" width="32" height="21" rx="6" fill="#3fb950" fill-opacity="0.16" stroke="#3fb950"/>
+  <text x="688.0" y="270" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#3fb950" text-anchor="middle">GO</text>
+  <text x="713" y="270" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#c9d1d9">otherwise</text>
+</svg>
